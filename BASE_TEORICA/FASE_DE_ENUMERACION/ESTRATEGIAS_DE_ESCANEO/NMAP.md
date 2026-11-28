@@ -39,7 +39,13 @@ Para que no aplique resolucion DNS
 ``` bash
 -T[n]
 ```
-Para elegir la plantilla de temporizado
+Para elegir la plantilla de temporizado (0-5 siendo 0 el mas lento)
+* *0 = paranoid*
+* *1 = sneaky*
+* *2 = polite*
+* *3 = normal*
+* *4 = aggressive*
+* *5 = insane*
 
 ``` bash
 -sT
@@ -60,6 +66,11 @@ Modo de deteccion de versiones
 -A
 ```
 Modo de deteccion de servicios
+
+``` bash
+-O
+```
+Deteccion de sistema operativo
 
 ``` bash
 -sC
@@ -106,6 +117,13 @@ Muestra la razon por la cual llego a dicha conclusion
 ```
 Muestra el proceso cada x (segundos, minutos)
 
+``` bash
+--min-rtt-timeout (xms)
+--max-rtt-timeout (xms)
+--initial-rtt-timeout (xms)
+```
+Establece el Round-Trip-Time (RTT)
+
 ### Descubrimiento de Hosts
 
 ``` bash
@@ -142,7 +160,7 @@ Para especificar la cantidad de bytes a la hora de fragmentar peticiones, no se 
 ``` bash
 -D [direccionesIP]
 ```
-Para mandar solicitudes con distintas direcciones ip
+Para mandar solicitudes con distintas direcciones ip. Se puede usar RND:(x) siendo x el numero de direcciones ips aleatorias a generar
 
 ``` bash
 --source-port x
@@ -158,6 +176,16 @@ Para configurar el tamano del paquete a x
 --spoof-mac (nombre o direccion)
 ```
 Para mandar solicitudes con distintas direcciones mac
+
+``` bash
+-e (nombre interfaz)
+```
+Para mandar todas las pateciones a traves de una interfaz concreta
+
+``` bash
+-S (direccion)
+```
+Para establecer la direccion IP origen
 
 ### Outputs
 
@@ -190,5 +218,28 @@ Exporta en formato XML
 * *OPEN|FILTERED* Indica que un firewall esta protegiendo el puerto
 * *CLOSED|FILTERED* Suce solo durante un escaneo IP Idle, sucede cuando hay un firewall que impide saber si ese puerto esta abierto o no
 
+### Nmap Script Engine (NSE)
 
+``` bash
+--script (categoria/nombre)
+```
+Las posibles categorias son:
+* *auth* Credenciales
+* *broadcast* Descubrimiento de hosts
+* *brute* Brute-Forcing de credenciales
+* *default* Opcion -sC
+* *discovery* Detecta servicios disponibles
+* *dos* Resiva si se puede hacer un ataque de denegacion de servicios
+* *exploit* Intenta emplear vulnerabilidades comunes
+* *external* Usan ayuda externa para una mayor capacidad de procesamiento
+* *fuzzer* Modifica los campos en las peticiones en busqueda de servicios nuevos
+* *intrusive* Atacan directamente a la maquina
+* *malware* Investiga si algun malware puede infectar a la maquina
+* *safe* Scripts seguros que no destruyen la posibilidad de acceso
+* *version* Deteccion de versiones
+* *vuln* Identificacion de vulnerabilidades
+
+### DNS Proxing
+
+Es posible que en el firewall no se haya contemplado la resolucion DNS del propio server de dentro de la red de la empresa. Si cambiamos el puerto de origen al 53 puede ser que podamos hacer el descubrimiento de la red sin problemas.
 
