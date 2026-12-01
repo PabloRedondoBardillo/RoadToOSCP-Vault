@@ -32,12 +32,19 @@ pip install hashid
 hashid id
 ```
 Ejecutar dentro de un entorno virtual de Python. Detecta el tipo de hash y devuelve el modo de hashcat.
+* *-m* Te dice el modo de hashcat
+
+```
+pip install name-that-hash
+nth -t 'hash'
+```
+	Ejecutar dentro de un entorno virtual de Python. Detecta el tipo de hash.
 
 ```
 hashcat
 hashcat -a 0 -m (tipo) (fichero) (diccionario)
 hashcat -a 1 -m (tipo) (fichero) (diccionario1) (diccionario2)
-hashcat -a 3 -m (tipo) (fichero) (diccionario) (variables/mascara)
+hashcat -a 3 -m (tipo) (fichero) (variables/mascara)
 hashcat -a 6 -m (tipo) (fichero) (diccionario) (variables/mascara)
 hashcat -a 7 -m (tipo) (fichero) (variables/mascara) (diccionario)
 ```
@@ -56,6 +63,8 @@ Herramienta de crackeo por de hashes por excelencia.
 * *-w (n)* Por defecto es 2, si se quiere seguir usando el ordenador poner 1, si quiere centrar todo en hashcat poner 3
 * *--force* Opcion **NO** recomendada
 * *-r (archivo)* Para especificar una regla
+* *--username* Para formatos de tipo usurio:hash (muy util)
+* *--show* Muestra los hashes ya crackeados de hashcat.potfile
 Mascaras
 * *?l* (a-z)
 * *?u* (A-Z)
@@ -65,7 +74,7 @@ Mascaras
 * *?s* (Caracteres especiales)
 * *?a* (?l?u?d?s)
 * *?b* (0x00 - 0xff)
-* *-x yy...* Creas una variable de nombre x con valores yy... que puede ser accedida ?x 
+* *-x yy...* Creas una variable de nombre x (solo puede ser 1, 2, 3 o 4) con valores yy... que puede ser accedida ?x 
 Reglas
 * *c* Primera letra mayus, resto minus
 * *C* Primera letra minus, resto mayus
@@ -83,6 +92,13 @@ Reglas
 * *r* Reverse
 * *sAB* Cambia A por B
 Para ver el historial de todas las busquedas podemos encontrar el resultado de todos los crackeos exitosos en el archivo hashcat.potfile
+
+```
+john (fichero)
+```
+* *--wordlist=(diccionario)*
+* *--show* Ver contrasennas crackeadas
+* *--format=(formato)* Forzar a un formato concreto
 
 ```
 crunch (lon min) (lon max) (charset)
@@ -138,5 +154,34 @@ Custom Word List Generator, dada una URL construye un diccionario de palabras cl
 mp (mascara)
 ```
 Maskprocessor, genera diccionarios a partir de una mascara configurable, los charsets son los mismo que en hashcat
+
+### Hashes comunes
+| Modo Hashcat | Tipo de Hash                  | Origen / Uso habitual                           |
+| :----------- | :---------------------------- | :---------------------------------------------- |
+| `0`          | MD5                           | Bases de datos antiguas / volcados web          |
+| `100`        | SHA1                          | Volcados de bases de datos                      |
+| `1000`       | NTLM                          | Memoria Windows (Mimikatz) / SAM local          |
+| `1800`       | sha512crypt (`$6$`)           | Archivo `/etc/shadow` en Linux                  |
+| `3200`       | bcrypt (`$2*$`)               | Bases de datos modernas (muy lento de crackear) |
+| `5500`       | NetNTLMv1                     | Capturas de red MITM                            |
+| `5600`       | NetNTLMv2                     | Capturas de red MITM (Responder)                |
+| `13100`      | Kerberos 5 TGS-REP (etype 23) | Ataques de Kerberoasting en Active Directory    |
+
+### Miscelaneo
+| Tipo de archivo       | Herramienta de extracción          | Modos Hashcat principales                                                                    | Notas clave                                                                                                                 |
+| :-------------------- | :--------------------------------- | :------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| **MS Office**         | `office2john.py`                   | `9400` (2007), `9500` (2010), `9600` (2013)                                                  | Algoritmo lento en CPU, pero suele protegerse con contraseñas débiles.                                                      |
+| **ZIP / Comprimidos** | `zip2john` (compilado)             | `17200` (PKZIP Comprimido), `11600` (7-Zip), `13600` (WinZip), `23001-23003` (SecureZIP AES) | Hay que limpiar la salida para dejar solo el bloque entre `$pkzip2$1` y `/pkzip2$`.                                         |
+| **KeePass (`.kdbx`)** | `keepass2john` / `keepass2john.py` | `13400` (KeePass 1 y 2, con o sin keyfile)                                                   | Usa cifrado AES (lento en CPU, mucho más rápido en GPU). Alto valor por almacenar múltiples credenciales de administración. |
+| **PDF**               | `pdf2john.py`                      | `10400` (v1.1-1.3), `10500` (v1.4-1.6), `10600` (v1.7 L3), `10700` (v1.7 L8)                 | Se suele filtrar la salida con `awk -F":" '{ print $2 }'` para aislar el hash limpio.                                       |
+
+### Inalambrico (WPA/WPA2)
+
+Se usa el modo 22000 de Hascat (WPA-PBKDF2-PMKID+EAPOL). En cualquier caso tocara crackear MIC o PMKID, se hara asi:
+
+```
+hcxpcapngtool captura.cap -o pmkid_hash
+```
+
 ### Diccionario
 [[SecLists#Hashing]]

@@ -651,17 +651,17 @@ Para cambiar el grupo
 ``` bash
 chmod permisos archivo/carpeta
 ```
-Para cambiar los permisos, ver [[Conceptos_teoricos#Permisos]]
+Para cambiar los permisos, ver [[BASE_TEORICA/CONOCIMIENTOS_BASICOS/LINUX/Conceptos_teoricos#Permisos]]
 
 ``` bash
 lsattr
 ```
-Para ver permisos especiales, ver [[Conceptos_teoricos#Permisos]]
+Para ver permisos especiales, ver [[BASE_TEORICA/CONOCIMIENTOS_BASICOS/LINUX/Conceptos_teoricos#Permisos]]
 
 ``` bash
 chattr archivo
 ```
-Para asignar permisos especiales, ver [[Conceptos_teoricos#Permisos]]
+Para asignar permisos especiales, ver [[BASE_TEORICA/CONOCIMIENTOS_BASICOS/LINUX/Conceptos_teoricos#Permisos]]
 
 ### Seguridad Avanzada (Capabilites)
 
@@ -829,3 +829,9 @@ tee archivo
 Junto con una pipe, muestra por terminal y lo almacena en un archivo
 * *-a* Lo anade en lugar de sustituir
 
+### Conexion Remota
+
+``` bash
+xfreerdp3 /v:(ip) /u:(usuario) /p:(pass)
+```
+Conexion remota

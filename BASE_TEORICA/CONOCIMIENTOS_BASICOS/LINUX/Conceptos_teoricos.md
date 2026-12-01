@@ -25,7 +25,7 @@ Permiso **sgid** igual que el **suid** pero aplicado al grupo.
 
 Una **capability** es un permiso especial otorgado a nivel de kernel en Linux que permiten dar privilegios especiales a ciertos binarios que normalmente tienen permisos unicamente para el usuario root. Una capability importante es **ep**.
 
-Ver [[Comandos_basicos#Administracion de Usuarios y Permisos]]
+Ver [[BASE_TEORICA/CONOCIMIENTOS_BASICOS/LINUX/Comandos_basicos#Administracion de Usuarios y Permisos]]
 ## Directorios
 
 **Raiz (/)**: directorio principal a partir del cual se ramifican el resto.
