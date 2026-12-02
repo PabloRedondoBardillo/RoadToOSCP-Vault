@@ -832,6 +832,12 @@ Junto con una pipe, muestra por terminal y lo almacena en un archivo
 ### Conexion Remota
 
 ``` bash
-xfreerdp3 /v:(ip) /u:(usuario) /p:(pass)
+xfreerdp3 /v:(ip) /u:(usuario) /p:(pass) -decorations /dynamic-resolution -grab-keyboard
 ```
 Conexion remota
+
+``` bash
+smbclient (opciones)
+```
+* *-L (ip)* Para establecer la direccion ip
+* *-U (usuario)* Para establecer el usuario
